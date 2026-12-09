@@ -1,15 +1,15 @@
-import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
-import { useDropzone } from "react-dropzone";
-import { ToastContainer } from "react-toastify";
-import { toast } from "react-toastify";
-import Button from "react-bootstrap/Button";
+import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { useDropzone } from 'react-dropzone';
+import { ToastContainer } from 'react-toastify';
+import { toast } from 'react-toastify';
+import Button from 'react-bootstrap/Button';
 
 //const API_URL = "http://localhost:3000/api/images";
-//const API_URL = "http://193.43.134.219:3000/api/images";
+//const API_URL = "http://66.102.135.239:3000/api/images";
 //const API_URL = "http://raonak.ca/api/images";
-//const API_URL = "https://193.43.134.219:3000/api/images";
-const API_URL = "https://raonak.ca/api/images";
+//const API_URL = "https://66.102.135.239:3000/api/images";
+const API_URL = 'https://raonak.ca/api/images';
 
 const Admin = () => {
   const [imageList, setImageList] = useState([]);
@@ -22,7 +22,7 @@ const Admin = () => {
       //console.log(data);
       setImageList(data);
     } catch (error) {
-      console.log("Error: ", error);
+      console.log('Error: ', error);
       //alert("Internal Server Error, Please try again !!");
     }
   };
@@ -36,23 +36,23 @@ const Admin = () => {
     setLoading(true);
     const formData = new FormData();
     acceptedFiles.forEach((file) => {
-      formData.append("images", file);
+      formData.append('images', file);
     });
     try {
       const URL_1 = `${API_URL}/uploads`;
       const options = {
-        method: "POST",
-        "Content-Type": "multipart/form-data",
+        method: 'POST',
+        'Content-Type': 'multipart/form-data',
         body: formData,
       };
       const response = await fetch(URL_1, options);
       const { data, message } = await response.json();
       fetchImages();
       setLoading(false);
-      toast["success"](message);
+      toast['success'](message);
     } catch (err) {
-      console.log("Error while uploading images !!", err);
-      toast["error"](err);
+      console.log('Error while uploading images !!', err);
+      toast['error'](err);
     }
   };
 
@@ -63,16 +63,16 @@ const Admin = () => {
     try {
       const URL_2 = `${API_URL}/${imageId}`;
       const options = {
-        method: "DELETE",
-        "Content-Type": "multipart/form-data",
+        method: 'DELETE',
+        'Content-Type': 'multipart/form-data',
       };
       const response = await fetch(URL_2, options);
       const { data, message } = await response.json();
       fetchImages();
-      toast["success"](message);
+      toast['success'](message);
     } catch (err) {
-      console.log("Error while deleting this image !!", err);
-      toast["error"](err);
+      console.log('Error while deleting this image !!', err);
+      toast['error'](err);
     }
   };
 
@@ -80,7 +80,7 @@ const Admin = () => {
     <>
       <header>
         <h1
-          style={{ color: "#ceb4a9", textAlign: "center", padding: "20px" }}
+          style={{ color: '#ceb4a9', textAlign: 'center', padding: '20px' }}
           className="animate__animated animate__fadeInDown"
         >
           Admin Panel
@@ -117,7 +117,7 @@ const Admin = () => {
               <Button
                 onClick={() => handleDelete(image._id)}
                 variant="danger"
-                style={{ color: "#ceb4a9" }}
+                style={{ color: '#ceb4a9' }}
               >
                 DELETE
               </Button>

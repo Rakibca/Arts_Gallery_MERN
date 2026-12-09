@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
-import "animate.css";
-import Flex from "@react-css/flex";
-import Alert from "react-bootstrap/Alert";
-import PayPalIntegration from "../components/PayPalIntegration";
+import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import 'animate.css';
+import Flex from '@react-css/flex';
+import Alert from 'react-bootstrap/Alert';
+import PayPalIntegration from '../components/PayPalIntegration';
 
 const ArtDetails = () => {
   const { id } = useParams();
@@ -13,9 +13,9 @@ const ArtDetails = () => {
   const fetchImageDetails = async () => {
     try {
       //const API_URL = `http://localhost:3000/api/images/${id}`;
-      //const API_URL = `http://193.43.134.219:3000/api/images/${id}`;
+      //const API_URL = `http://66.102.135.239:3000/api/images/${id}`;
       //const API_URL = `http://raonak.ca/api/images/${id}`;
-      //const API_URL = `https://193.43.134.219:3000/api/images/${id}`;
+      //const API_URL = `https://66.102.135.239:3000/api/images/${id}`;
       const API_URL = `https://raonak.ca/api/images/${id}`;
 
       const response = await fetch(API_URL);
@@ -23,7 +23,7 @@ const ArtDetails = () => {
       //console.log(data);
       setImageDetails(data);
     } catch (error) {
-      console.log("Error: ", error);
+      console.log('Error: ', error);
       //alert("Internal Server Error, Please try again !!");
     }
   };
@@ -32,9 +32,9 @@ const ArtDetails = () => {
     fetchImageDetails();
   }, [id]);
 
-  const priceInt = imageDetails?.originalName.split(" ").pop().slice(0, -4);
-  const price = priceInt + ".00";
-  console.log("Art price is: " + price + " CAD");
+  const priceInt = imageDetails?.originalName.split(' ').pop().slice(0, -4);
+  const price = priceInt + '.00';
+  console.log('Art price is: ' + price + ' CAD');
 
   return (
     <Flex column alignItemsCenter>
@@ -46,30 +46,30 @@ const ArtDetails = () => {
       <Flex.Item>
         <h4
           style={{
-            fontSize: "24px",
-            color: "#ceb4a9",
-            fontFamily: "cursive",
-            fontWeight: "bold",
+            fontSize: '24px',
+            color: '#ceb4a9',
+            fontFamily: 'cursive',
+            fontWeight: 'bold',
           }}
         >
           {imageDetails?.originalName
-            .split(".")
+            .split('.')
             .slice(0, -1)
-            .join(".")
-            .split(" ")
+            .join('.')
+            .split(' ')
             .slice(1, -1)
-            .join(" ")}
+            .join(' ')}
         </h4>
       </Flex.Item>
       <br></br>
 
       <Flex.Item>
         <h4
-          style={{ fontSize: "20px", color: "#cda174", fontFamily: "cursive" }}
+          style={{ fontSize: '20px', color: '#cda174', fontFamily: 'cursive' }}
         >
-          {"Price: $" +
-            imageDetails?.originalName.split(" ").pop().slice(0, -4) +
-            " CAD"}
+          {'Price: $' +
+            imageDetails?.originalName.split(' ').pop().slice(0, -4) +
+            ' CAD'}
         </h4>
       </Flex.Item>
       <br></br>
@@ -84,11 +84,11 @@ const ArtDetails = () => {
           variant="warning"
           className="animate__animated animate__fadeInDown"
           style={{
-            color: "#640f28",
-            backgroundColor: "#cda174",
+            color: '#640f28',
+            backgroundColor: '#cda174',
           }}
         >
-          <p style={{ marginBottom: "0px", fontFamily: "cursive" }}>
+          <p style={{ marginBottom: '0px', fontFamily: 'cursive' }}>
             Please contact to purchase using Interac e-Transfer.
           </p>
         </Alert>
